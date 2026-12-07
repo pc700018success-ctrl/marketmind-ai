@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090e1b">
+  <meta name="description" content="MarketMind AI — learn markets, understand charts and practise with virtual trades.">
+  <title>MarketMind AI — Learn the Market</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <style>
+    :root{--bg:#090e1b;--panel:#111a2b;--panel2:#172238;--line:#26344c;--text:#edf3ff;--muted:#9baac2;--cyan:#62d9d0;--violet:#9c8cff;--green:#5bd6a1;--red:#ff7d91;--gold:#f2c879}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#1b2850 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+    button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1180px;margin:auto;padding:20px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0 22px;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;color:#08101e;font-weight:900;font-size:21px}
+    h1{font-size:19px;line-height:1.15;margin:0}.tagline{color:var(--muted);font-size:11px;letter-spacing:1.4px}
+    .pill{border:1px solid #315c59;background:#102b2b;color:#9af0df;padding:7px 11px;border-radius:99px;font-size:11px;white-space:nowrap}
+    nav{display:flex;gap:7px;overflow:auto;padding:16px 0;scrollbar-width:none}nav button{background:transparent;border:1px solid var(--line);color:var(--muted);padding:9px 13px;border-radius:12px;white-space:nowrap}
+    nav button.active{background:#26365a;border-color:#6477b7;color:white}
+    .hero{padding:25px 0 18px;display:flex;justify-content:space-between;gap:20px;align-items:center}.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:1.7px}.hero h2{font-size:clamp(27px,5vw,43px);line-height:1.08;max-width:650px;margin:8px 0}.hero p{color:var(--muted);max-width:600px;margin:0}.hero-mark{font-size:66px;opacity:.9}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{background:linear-gradient(145deg,rgba(23,34,56,.96),rgba(15,24,40,.96));border:1px solid var(--line);border-radius:18px;padding:17px;min-width:0}.span-8{grid-column:span 8}.span-4{grid-column:span 4}.span-6{grid-column:span 6}.span-12{grid-column:span 12}
+    .card h3{font-size:16px;margin:0 0 5px}.sub{color:var(--muted);font-size:12px;margin:0 0 15px}.metric{font-size:25px;font-weight:750;letter-spacing:-.7px}.positive{color:var(--green)}.negative{color:var(--red)}.muted{color:var(--muted)}
+    .market-row{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid rgba(120,145,180,.14)}.market-row:first-of-type{border-top:0}.market-name{font-weight:650}.market-note{font-size:11px;color:var(--muted)}
+    .chart{height:175px;width:100%;display:block;margin-top:7px}.legend{display:flex;gap:14px;color:var(--muted);font-size:11px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;background:var(--cyan)}
+    .btn{border:0;border-radius:12px;background:linear-gradient(100deg,#58d6cd,#9a8cff);color:#08101c;font-weight:800;padding:11px 15px}.btn.secondary{background:#24324d;color:var(--text);border:1px solid #3a4b69}.btn.small{padding:8px 11px;font-size:12px}
+    .field{width:100%;background:#0c1423;border:1px solid var(--line);border-radius:11px;padding:11px;color:var(--text);outline:none}.field:focus{border-color:var(--cyan)}label{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px}
+    .answer{background:#0c1525;border:1px solid #2a3a55;border-radius:13px;padding:13px;margin-top:12px;white-space:pre-wrap;color:#dce8fb}
+    .notice{border-left:3px solid var(--gold);padding:10px 12px;background:#292416;color:#e9d9ad;border-radius:0 10px 10px 0;font-size:12px}
+    .trade{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding:12px 0}.trade:first-of-type{border-top:0}
+    .empty{color:var(--muted);font-size:13px;padding:12px 0}.lesson{padding:12px 0;border-top:1px solid var(--line)}.lesson:first-of-type{border-top:0}.lesson strong{display:block;margin-bottom:3px}
+    footer{color:var(--muted);font-size:11px;text-align:center;padding:28px 0 12px}
+    .hidden{display:none!important}
+    @media(max-width:760px){.shell{padding:14px}.hero-mark{display:none}.span-8,.span-4,.span-6{grid-column:span 12}.pill{font-size:10px}.hero{padding-top:21px}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <div class="brand"><div class="logo">M</div><div><h1>MarketMind AI</h1><div class="tagline">LEARN • ANALYSE • PRACTISE</div></div></div>
+    <div class="pill">● EDUCATION MODE</div>
+  </header>
+  <nav aria-label="Main navigation">
+    <button class="active" data-tab="home">Overview</button>
+    <button data-tab="tutor">AI Tutor</button>
+    <button data-tab="risk">Risk Calculator</button>
+    <button data-tab="paper">Paper Trading</button>
+    <button data-tab="learn">Learning Hub</button>
+  </nav>
+
+  <main>
+    <section id="home" class="page">
+      <div class="hero"><div><div class="eyebrow">YOUR MARKET LEARNING DESK</div><h2>Understand the market.<br><span style="color:var(--cyan)">Build your knowledge.</span></h2><p>Explore market concepts, learn how charts work and practise with virtual examples — without placing real trades.</p></div><div class="hero-mark">⌁</div></div>
+      <div class="grid">
+        <div class="card span-8">
+          <h3>Market snapshot</h3><p class="sub">Illustrative sample values — not live prices or trading signals.</p>
+          <div class="market-row"><div><div class="market-name">NIFTY 50</div><div class="market-note">Indian equity index · sample</div></div><div style="text-align:right"><div class="metric">24,850.00</div><div class="positive">+0.42% sample</div></div></div>
+          <div class="market-row"><div><div class="market-name">SENSEX</div><div class="market-note">Indian equity index · sample</div></div><div style="text-align:right"><div class="metric">81,300.00</div><div class="positive">+0.31% sample</div></div></div>
+          <div class="market-row"><div><div class="market-name">BTC / USD</div><div class="market-note">Cryptocurrency · sample</div></div><div style="text-align:right"><div class="metric">$67,200</div><div class="negative">−0.18% sample</div></div></div>
+        </div>
+        <div class="card span-4"><h3>Your learning progress</h3><p class="sub">This browser's local practice profile</p><div class="metric" id="trade-count">0</div><div class="muted">virtual trades recorded</div><div style="height:10px"></div><button class="btn small" onclick="showTab('learn')">Continue learning →</button></div>
+        <div class="card span-12"><h3>Illustrative price movement</h3><p class="sub">A made-up example chart to help you understand price movement.</p><svg class="chart" viewBox="0 0 700 175" preserveAspectRatio="none" role="img" aria-label="Illustrative line chart"><defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#62d9d0" stop-opacity=".25"/><stop offset="1" stop-color="#62d9d0" stop-opacity="0"/></linearGradient></defs><path d="M0 140 L55 120 L110 128 L165 92 L220 105 L275 70 L330 88 L385 48 L440 66 L495 38 L550 55 L605 20 L700 30 L700 175 L0 175Z" fill="url(#fill)"/><path d="M0 140 L55 120 L110 128 L165 92 L220 105 L275 70 L330 88 L385 48 L440 66 L495 38 L550 55 L605 20 L700 30" fill="none" stroke="#62d9d0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="legend"><span><i class="dot"></i>Example price path</span><span>Not market data</span></div></div>
+        <div class="card span-6"><h3>Ask the AI Tutor</h3><p class="sub">Try a beginner-friendly market question.</p><button class="btn" onclick="showTab('tutor')">Open AI Tutor →</button></div>
+        <div class="card span-6"><h3>Practise safely</h3><p class="sub">Record hypothetical trades using virtual values.</p><button class="btn secondary" onclick="showTab('paper')">Open Paper Trading →</button></div>
+      </div>
+    </section>
+
+    <section id="tutor" class="page hidden">
+      <div class="hero"><div><div class="eyebrow">LEARN WITH MARKETMIND</div><h2>Ask your market question.</h2><p>This first version uses a built-in educational knowledge guide. It is not connected to a live AI model or live market feed.</p></div></div>
+      <div class="grid"><div class="card span-8"><h3>AI Trading Tutor</h3><p class="sub">Ask about shares, exchanges, candles, trends, RSI, risk or crypto basics.</p><input id="question" class="field" placeholder="Example: What is a candlestick chart?"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn" onclick="askTutor()">Ask question</button><button class="btn secondary" onclick="document.getElementById('question').value='What is support and resistance?'">Try an example</button></div><div id="tutor-answer" class="answer hidden" aria-live="polite"></div></div><div class="card span-4"><h3>Suggested topics</h3><div class="lesson"><strong>Shares</strong><span class="muted">What owning a small part of a company means.</span></div><div class="lesson"><strong>Candlesticks</strong><span class="muted">How open, high, low and close are displayed.</span></div><div class="lesson"><strong>Risk management</strong><span class="muted">Why protecting capital matters.</span></div><div class="lesson"><strong>Crypto basics</strong><span class="muted">Blockchain and digital assets.</span></div></div></div>
+    </section>
+
+    <section id="risk" class="page hidden">
+      <div class="hero"><div><div class="eyebrow">LEARN THE MATH</div><h2>Risk calculator.</h2><p>Use fictional numbers to understand how position size and potential loss are related.</p></div></div>
+      <div class="grid"><div class="card span-6"><h3>Hypothetical example</h3><label>Virtual account value (₹)</label><input class="field" id="capital" type="number" min="1" value="10000"><label>Illustrative risk percentage (%)</label><input class="field" id="risk-percent" type="number" min="0" max="100" step=".1" value="1"><label>Example entry price (₹)</label><input class="field" id="entry" type="number" min=".01" value="250"><label>Example exit / stop price (₹)</label><input class="field" id="stop" type="number" min=".01" value="245"><button class="btn" style="margin-top:13px" onclick="calculateRisk()">Calculate example</button></div><div class="card span-6"><h3>Calculation</h3><p class="sub">An educational estimate, not a trade recommendation.</p><div id="risk-answer" class="answer">Enter values and select Calculate example.</div></div><div class="card span-12"><div class="notice">A calculator cannot make a trade safe. Real outcomes can differ because of gaps, slippage, fees, taxes and changing prices. This tool does not tell you what to buy or sell.</div></div></div>
+    </section>
+
+    <section id="paper" class="page hidden">
+      <div class="hero"><div><div class="eyebrow">VIRTUAL PRACTICE ONLY</div><h2>Paper trading journal.</h2><p>Record imaginary practice examples. No broker connection, orders, deposits or real money.</p></div></div>
+      <div class="grid"><div class="card span-4"><h3>Record a practice trade</h3><label>Asset / example name</label><input id="asset" class="field" placeholder="e.g. DEMO-NIFTY"><label>Practice result (₹)</label><input id="result" class="field" type="number" step=".01" placeholder="e.g. 120 or -50"><label>What did you learn?</label><input id="note" class="field" placeholder="My reason / lesson"><button class="btn" style="margin-top:13px" onclick="addTrade()">Save virtual record</button><p class="sub" style="margin-top:12px">Saved only in this browser on this device.</p></div><div class="card span-8"><h3>Practice journal</h3><p class="sub">Your own learning notes — not verified trading performance.</p><div id="trades"><div class="empty">No virtual records yet. Add a practice example to begin.</div></div><button class="btn secondary small" onclick="clearTrades()">Clear practice history</button></div></div>
+    </section>
+
+    <section id="learn" class="page hidden">
+      <div class="hero"><div><div class="eyebrow">START WITH THE FOUNDATIONS</div><h2>Learning hub.</h2><p>Build understanding before considering any market activity.</p></div></div>
+      <div class="grid">
+        <div class="card span-6"><h3>01 · Stock market basics</h3><div class="lesson"><strong>What is a share?</strong><span class="muted">A share represents a unit of ownership in a company.</span></div><div class="lesson"><strong>NSE and BSE</strong><span class="muted">Two major stock exchanges in India where securities are listed and traded.</span></div><div class="lesson"><strong>NIFTY 50 and SENSEX</strong><span class="muted">Indices that track groups of selected companies.</span></div></div>
+        <div class="card span-6"><h3>02 · Reading charts</h3><div class="lesson"><strong>Open and close</strong><span class="muted">The first and last traded prices during a candle's time period.</span></div><div class="lesson"><strong>High and low</strong><span class="muted">The highest and lowest prices during that period.</span></div><div class="lesson"><strong>Trend</strong><span class="muted">A broad direction of price movement; it can change and is never guaranteed.</span></div></div>
+        <div class="card span-6"><h3>03 · Crypto foundations</h3><div class="lesson"><strong>Blockchain</strong><span class="muted">A shared digital record maintained across a network.</span></div><div class="lesson"><strong>Volatility</strong><span class="muted">How much and how quickly prices change.</span></div><div class="lesson"><strong>Custody and security</strong><span class="muted">Learn about wallets, private keys and scams before handling digital assets.</span></div></div>
+        <div class="card span-6"><h3>04 · Good learning habits</h3><div class="lesson"><strong>Write a thesis</strong><span class="muted">Explain what you think a chart shows and what could prove you wrong.</span></div><div class="lesson"><strong>Review mistakes</strong><span class="muted">Record assumptions and lessons without chasing losses.</span></div><div class="lesson"><strong>Question certainty</strong><span class="muted">No indicator or pattern predicts the future with certainty.</span></div></div>
+      </div>
+    </section>
+  </main>
+  <footer>MarketMind AI · Educational project · Sample figures are fictional · Not financial advice or a trading service.</footer>
+</div>
+<script>
+  const tabs = document.querySelectorAll('nav button');
+  function showTab(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hidden',p.id!==id));tabs.forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'});}
+  tabs.forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+  function askTutor(){
+    const q=document.getElementById('question').value.trim().toLowerCase(), box=document.getElementById('tutor-answer');
+    if(!q){box.textContent='Type a question first.';box.classList.remove('hidden');return;}
+    let a='I can help with beginner market education. Try asking about shares, NSE, BSE, NIFTY, candlesticks, support and resistance, RSI, risk, blockchain or volatility. This built-in guide does not analyse live prices or predict market direction.';
+    if(q.includes('share')||q.includes('stock')) a='A share is a unit of ownership in a company. If a company has divided its ownership into many units, each unit is called a share. Share prices can rise or fall, and owning shares involves risk. This is a basic explanation, not a suggestion to buy any company.';
+    else if(q.includes('nse')||q.includes('bse')||q.includes('nifty')||q.includes('sensex')) a='NSE and BSE are major Indian stock exchanges. NIFTY 50 tracks 50 selected companies listed on the NSE, while SENSEX tracks 30 selected companies on the BSE. An index helps describe a section of the market; it is not the whole economy.';
+    else if(q.includes('candle')) a='A candlestick shows four values for a chosen time period: open, high, low and close. The thick body shows the open-to-close range; the thin wicks show the high and low. A candle describes past price movement and cannot predict the next move by itself.';
+    else if(q.includes('support')||q.includes('resistance')) a='Support is an area where falling prices have previously paused or bounced. Resistance is an area where rising prices have previously paused or turned down. These are zones, not exact walls; price can break through either one.';
+    else if(q.includes('rsi')) a='RSI means Relative Strength Index. It is a momentum indicator that moves between 0 and 100. Traders often study readings above 70 or below 30, but these are not automatic sell or buy signals. RSI can remain high or low during strong trends.';
+    else if(q.includes('risk')||q.includes('stop loss')||q.includes('position')) a='Risk management means understanding what could go wrong before making a decision. A simple learning exercise is to calculate the difference between an example entry and exit price, then compare it with a fictional account value. Real costs and price gaps can change outcomes.';
+    else if(q.includes('crypto')||q.includes('blockchain')||q.includes('bitcoin')) a='Cryptocurrency is a type of digital asset. Many cryptocurrencies use blockchains: shared records maintained by a network of computers. Crypto prices can be extremely volatile, and scams, lost keys and platform failures are important risks to understand.';
+    else if(q.includes('trend')) a='A trend is the general direction of price movement over a chosen period. An uptrend is often described by higher highs and higher lows; a downtrend by lower highs and lower lows. Trends can reverse, and timeframes can tell different stories.';
+    box.textContent=a;box.classList.remove('hidden');
+  }
+  function calculateRisk(){
+    const c=Number(document.getElementById('capital').value),p=Number(document.getElementById('risk-percent').value),e=Number(document.getElementById('entry').value),s=Number(document.getElementById('stop').value),box=document.getElementById('risk-answer');
+    if(!(c>0&&p>=0&&p<=100&&e>0&&s>0&&e!==s)){box.textContent='Please enter valid positive values. Entry and exit / stop prices must be different.';return;}
+    const budget=c*p/100, distance=Math.abs(e-s), units=budget/distance;
+    box.textContent='Illustrative amount at risk: ₹'+budget.toFixed(2)+'\\nPrice difference per unit: ₹'+distance.toFixed(2)+'\\nHypothetical quantity at that amount: '+units.toFixed(2)+' units\\n\\nThis is simplified arithmetic only. It excludes fees, taxes, slippage and gaps. It is not a recommended position size or trade.';
+  }
+  function getTrades(){try{return JSON.parse(localStorage.getItem('mm-trades')||'[]')}catch(e){return []}}
+  function saveTrades(t){localStorage.setItem('mm-trades',JSON.stringify(t));renderTrades()}
+  function addTrade(){
+    const asset=document.getElementById('asset').value.trim(),result=Number(document.getElementById('result').value),note=document.getElementById('note').value.trim();
+    if(!asset||document.getElementById('result').value===''){alert('Add an example name and a numeric practice result.');return;}
+    const t=getTrades();t.unshift({asset,result,note,date:new Date().toLocaleDateString()});saveTrades(t);
+    document.getElementById('asset').value='';document.getElementById('result').value='';document.getElementById('note').value='';
+  }
+  function renderTrades(){
+    const t=getTrades(),el=document.getElementById('trades');document.getElementById('trade-count').textContent=t.length;
+    if(!t.length){el.innerHTML='<div class="empty">No virtual records yet. Add a practice example to begin.</div>';return;}
+    el.innerHTML=t.map(x=>'<div class="trade"><div><strong>'+escapeHtml(x.asset)+'</strong><div class="muted" style="font-size:11px">'+escapeHtml(x.date)+' · '+escapeHtml(x.note||'No note')+'</div></div><strong class="'+(x.result>=0?'positive':'negative')+'">₹'+x.result.toFixed(2)+'</strong></div>').join('');
+  }
+  function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  function clearTrades(){if(confirm('Delete all virtual practice records saved in this browser?'))saveTrades([])}
+  renderTrades();
+  if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script>
+</body>
+</html>
